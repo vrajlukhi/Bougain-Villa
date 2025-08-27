@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bougainvilla</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../css/stylesheet.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .mobile-menu {
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .mobile-menu.hidden {
+            transform: translateY(-100%);
+        }
+
+        .clip-path-main {
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 85% 100%, 0 100%);
+        }
+
+        .clip-path-overlap {
+            clip-path: polygon(15% 0, 100% 0, 100% 100%, 0 100%, 0 15%);
+        }
+    </style>
+</head>
+
+<body>
+    <section class="relative overflow-hidden">
+        <!-- Navigation -->
+        <header class="fixed top-0 w-full z-50 ">
+            <!-- Desktop Navigation -->
+            <nav
+                class="hidden md:block mx-auto max-w-7xl px-4 my-4 bg-[#FFF9F0] rounded-full bg-[url('../images/Home/header-bg.jpeg')] relative header-banner z-10  bg-cover object-cover">
+                <div class="flex items-center justify-between px-6 py-3 sarabun">
+                    <a href="../index.html"
+                        class="text-sm font-medium text-[#14413E] transition-all text-[#5F4C38] hover:text-[#14413E]">
+                        Home
+                    </a>
+
+                    <!-- Dropdown for "Types Of Apartments" -->
+                    <div class="relative group">
+                        <button
+                            class="text-sm font-medium border-b-2 border-[#14413E] hover:border-[#5F4C38] text-[#14413E] hover:text-[#5F4C38] focus:outline-none focus:ring-2 focus:ring-neutral-500 focus:ring-offset-2">
+                            Types Of Apartments
+                        </button>
+                        <!-- Dropdown Menu -->
+                        <div
+                            class="absolute hidden group-hover:block bg-[#FFF9F0] shadow-lg rounded-lg py-2 min-w-[12rem]">
+                            <a href="studio.html" class="block px-4 py-2 text-sm text-[#5F4C38] hover:text-[#14413E]">
+                                Luxury Apartments
+                            </a>
+                            <a href="room.html" class="block px-4 py-2 text-sm text-[#5F4C38] hover:text-[#14413E]">
+                                One Bed Room Apartment
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="logo"><a href="#"><img src="../images/Home/logo.png" alt="Bougainvilla Logo"
+                                class="h-12 w-auto"></a></div>
+                    <a href="gallary.html" class="text-sm font-medium text-[#5F4C38] hover:text-[#14413E]">
+                        Gallery
+                    </a>
+                    <a href="about.html" class="text-sm font-medium text-[#5F4C38] hover:text-[#14413E]">
+                        About Us
+                    </a>
+                    <a href="contact.html" class="text-sm font-medium text-[#5F4C38] hover:text-[#14413E]">
+                        Contact Us
+                    </a>
+                </div>
+            </nav>
+
+            <!-- Mobile Navigation -->
+            <nav class="md:hidden bg-white">
+                <div class="flex items-center justify-between px-4 py-3">
+                    <div class="flex items-center">
+                        <img src="../images/Home/logo.png" alt="Bougainvilla Logo" class="h-8 w-auto">
+                    </div>
+                    <!-- Close/Open Button -->
+                    <button id="menu-button"
+                        class="text-gray-500 hover:text-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-100 focus:ring-gray-500">
+                        <span class="sr-only">Open menu</span>
+                        <!-- Icon (changes dynamically) -->
+                        <svg id="menu-icon" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <!-- Initial Hamburger Icon -->
+                            <path id="hamburger-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16m-7 6h7" />
+                            <!-- Hidden Close Icon -->
+                            <path id="close-icon" class="hidden" stroke-linecap="round" stroke-linejoin="round"
+                                stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Mobile menu panel -->
+                <div id="mobile-menu" class="hidden mobile-menu bg-white">
+                    <div class="px-2 pt-2 pb-3 space-y-1">
+                        <a href="/index.html"
+                            class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50">
+                            Home
+                        </a>
+                        <!-- Dropdown for Mobile -->
+                        <div class="relative">
+                            <button
+                                class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50 w-full text-left">
+                                Types Of Apartments
+                            </button>
+                            <div class="hidden pl-6 space-y-1">
+                                <a href="/pages/studio.html"
+                                    class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50">
+                                    Luxury Apartments
+                                </a>
+                                <a href="/pages/room.html"
+                                    class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50">
+                                    One Bed Room Apartment
+                                </a>
+                            </div>
+                        </div>
+                        <a href="gallary.html"
+                            class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50">
+                            Gallery
+                        </a>
+                        <a href="about.html"
+                            class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50">
+                            About Us
+                        </a>
+                        <a href="contact.html"
+                            class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50">
+                            Contact Us
+                        </a>
+                    </div>
+                </div>
+            </nav>
+
+        </header>
+        <div class="absolute inset-0 z-0">
+            <img src="../images/Home/banner-mini.png" alt="Luxury property exterior"
+                class="h-full w-full object-cover brightness-75 bg-bottom">
+        </div>
+
+        <!-- Banner Section -->
+        <div class="container mx-auto">
+            <!-- Hero Content -->
+            <div
+                class="relative z-10 flex min-h-[calc(100vh-30rem)] lg:min-h-[calc(100vh-6rem)] 2xl:min-h-[calc(100vh-30rem)] items-center justify-center px-4 max-w-7xl mx-auto">
+                <div class="absolute bg-white p-5 md:p-10 px-8 md:px-28 bottom-0 rounded-t-[32px]">
+                    <div class="text-center">
+                        <h1 class="text-[24px] md:text-5xl font-medium text-[#14413E] newsreader pb-2">Studio Apartment
+                        </h1>
+                        <a href="../index.html" class="mt-2 text-[12px] md:text-lg text-[#AC6231] sarabun">Home /</a>
+                        <a href="studio.html" class="mt-2 text-[12px] md:text-lg text-[#AC6231] sarabun">Types of
+                            Apartments</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- room section -->
+    <section class="relative py-16 md:py-24 overflow-hidden">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="heading pb-20">
+                <h2 class="text-center text-[#14413E] text-[18px] lg:text-[52px] font-medium">Surprising people with
+                    joy, and celebrating life’s moments. That’s what we do</h2>
+                <img src="../images/Room/Heading-image.png" class="mx-auto pt-10" alt="">
+            </div>
+            <div class="flex flex-col lg:flex-row items-start justify-between gap-12 lg:gap-24">
+                <!-- Content Section -->
+                <div class="w-full lg:w-2/5 z-10">
+                    <span class="text-[#AC6231] uppercase tracking-[.5em] montserrat text-xs font-bold">
+                        Our Rooms
+                    </span>
+
+                    <h2 class="text-[#14413E] newsreader text-3xl lg:text-[40px] font-semibold mt-3 mb-8">
+                        Studio Apartment
+                    </h2>
+
+                    <div class="space-y-8">
+                        <p class="text-[#333333] sarabun text-lg leading-[1.8]">
+                            Studio Apartments Are Big Space Apartments With A Seating Area, A Small Pantry, A Private
+                            Washroom But No Separate Bedroom. All Apartments Are Equipped With Cozy Furniture, Air
+                            Conditions, A Refrigerator, A Flat Screen Smart LED TV And A Standing Balcony With View Of
+                            The City.
+                        </p>
+
+                        <p class="text-[#333333] sarabun text-lg leading-[1.8]">
+                            Studio Apartments Are Big Space Apartments With A Seating Area, A Small Pantry, A Private
+                            Washroom But No Separate Bedroom. All Apartments Are Equipped With Cozy Furniture, Air
+                            Conditions, A Refrigerator, A Flat Screen Smart LED TV And A Standing Balcony With View Of
+                            The City.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Image Section -->
+                <div class="relative w-full lg:w-3/5">
+                    <div class="w-[80%] h-full mx-auto">
+                        <img src="/images/Room/room-1.png" alt="Modern kitchen interior"
+                            class="w-full h-[350px] md:h-[550px] object-cover rounded-lg z-10">
+                    </div>
+                    <!-- Decorative curve -->
+                    <div
+                        class="absolute -top-0 -right-20 sm:-top-0 sm:-right-20 md:-top-0 md:-right-20 lg:-top-0 lg:-right-20 xl:top-0 xl:-right-20 w-80 h-80 -z-10">
+                        <img src="/images/Home/room-deco.png" alt=""
+                            class="w-full h-full object-contain rotate-[90deg]">
+                    </div>
+                    <div
+                        class="absolute -left-10 -bottom-16 md:-left-24 md:-bottom-32 lg:-left-28 lg:-bottom-32 xl:-left-20 xl:-bottom-32 w-40 md:w-80 -z-10">
+                        <img src="/images/Room/room-shap.png" alt="" class="w-full object-contain">
+                    </div>
+                    <div
+                        class="absolute -bottom-10 right-0 md:right-0 lg:right-0 xl:-right-10 z-10 overflow-hidden rounded-t-full border-4 border-white/20 h-30 w-20 md:h-60 md:w-40 lg:h-60 lg:w-40 xl:h-72 xl:w-52">
+                        <img src="/images/Room/room-2.jpeg" alt="Interior view" class="object-cover">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-12">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <div class="grid lg:grid-rows-2 gap-4">
+                    <div class="row-span-2">
+                        <img src="../images/Room/room-3.jpeg" alt="Interior Design"
+                            class="w-full h-[500px] lg:h-full object-cover rounded-lg shadow-md">
+                    </div>
+                </div>
+
+                <div class="flex flex-col justify-center">
+                    <div class="grid lg:grid-rows-2 gap-4">
+                        <div class="row-span-1 hidden lg:block">
+                            <img src="../images/Room/room-4.jpeg" alt="Swimming Pool"
+                                class="w-full h-full object-cover rounded-lg shadow-md md:">
+                        </div>
+                        <div class="row-span-1 lg:pt-10 lg:ps-10">
+                            <h4 class="text-sm font-semibold text-[#AC6231] montserrat uppercase tracking-[.5em]">About
+                                Us</h4>
+                            <h2 class="mt-4 text-3xl font-bold text-[#14413E] newsreader leading-tight">
+                                We Focus On Comfort <br> And Quality
+                            </h2>
+                            <p class="mt-4 text-[#333333] sarabun">
+                                Studio apartments are big space apartments with a seating area, a small pantry,
+                                a private washroom but no separate bedroom. All apartments are equipped with cozy
+                                furniture, air conditioning, a refrigerator, a flat-screen smart LED TV, and a
+                                standing balcony with a view of the city.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- aemenities section -->
+    <section class="py-16 ">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center gap-4 mt-2 mb-8">
+                <h2 class="text-[#1B4B48] text-3xl lg:text-4xl font-semibold">
+                    Amenities
+                </h2>
+                <div class="line-with-diamond"></div>
+            </div>
+            <div class="grid grid-cols-2 lg:grid-cols-6 gap-4 mx">
+                <div class="">
+                    <div class="flex mb-4 w-14 h-14 mx-auto">
+                        <img src="/images/Home/1.png" alt="Restaurants" class=" text-amber-800 object-contain">
+                    </div>
+                    <h3 class="text-[20px] text-center lg:text-[32px] font-semibold text-[#14413E] newsreader mb-2">Restaurants</h3>
+                </div>
+                <div class="">
+                    <div class="flex mb-4 w-14 h-14 mx-auto">
+                        <img src="/images/Home/5.png" alt="TV" class=" text-amber-800 object-contain">
+                    </div>
+                    <h3 class="text-[20px] text-center lg:text-[32px] font-semibold text-[#14413E] newsreader mb-2">TV</h3>
+                </div>
+                <div class="">
+                    <div class="flex mb-4 w-14 h-14 mx-auto">
+                        <img src="/images/Home/8.png" alt="Elevator/Lift" class=" text-amber-800 object-contain">
+                    </div>
+                    <h3 class="text-[20px] text-center lg:text-[32px] font-semibold text-[#14413E] newsreader mb-2">Elevator/Lift
+                    </h3>
+                </div>
+                <div class="">
+                    <div class="flex mb-4 w-14 h-14 mx-auto">
+                        <img src="/images/Home/2.png" alt="Caretaker" class=" text-amber-800 object-contain">
+                    </div>
+                    <h3 class="text-[20px] text-center lg:text-[32px] font-semibold text-[#14413E] newsreader mb-2">Caretaker</h3>
+                </div>
+                <div class="">
+                    <div class="flex mb-4 w-14 h-14 mx-auto">
+                        <img src="/images/Home/7.png" alt="Air Conditioner" class=" text-amber-800 object-contain">
+                    </div>
+                    <h3 class="text-[20px] text-center lg:text-[32px] font-semibold text-[#14413E] newsreader mb-2">Air Conditioner
+                    </h3>
+                </div>
+                <div class="">
+                    <div class="flex mb-4 w-14 h-14 mx-auto">
+                        <img src="/images/Home/4.png" alt="Wi-fi" class=" text-amber-800 object-contain">
+                    </div>
+                    <h3 class="text-[20px] text-center lg:text-[32px] font-semibold text-[#14413E] newsreader mb-2">Wi-fi</h3>
+                </div>
+            </div>
+        </div>
+        <div class="absolute hidden lg:block lg:-top-36 lg:right-0 lg:w-[20%]">
+            <img src="images/Home/15.png" class="w-full h-full object-cover bg-cover" alt="Decorative Flower">
+        </div>
+        <div class="absolute hidden lg:block lg:-top-10 lg:right-0 lg:w-[10%]">
+            <img src="images/Home/16.png" class="w-full h-full object-cover bg-cover" alt="Decorative Flower">
+        </div>
+    </section>
+
+    <section
+        class="relative overflow-hidden bg-[url('/images/Home/header-bg.jpeg')] about-banner z-10  bg-cover object-cover py-12 lg:py-20">
+        <div class="container mx-auto px-4 ">
+            <div class="flex flex-col lg:flex-row items-center justify-between z-10">
+                <div class="w-full lg:w-1/2 lg:pr-12 pb-10 lg:pb-0">
+                    <div class="flex items-center gap-4 mt-2 mb-8">
+                        <h2 class="text-[#1B4B48] text-3xl lg:text-4xl font-semibold">
+                            House Rules
+                        </h2>
+                        <div class="line-with-diamond"></div>
+                    </div>
+                    <ul class="space-y-6">
+                        <li class="flex items-start gap-3">
+                            <img src="/images/Home/star.png"
+                                class="w-5 h-5 text-[#333333] mt-1 flex-shrink-0 select-none" alt="">
+                            <span class="text-gray-700 text-lg">Property Rules at Bougainvilla Apartment | Studio
+                                Units</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <img src="/images/Home/star.png"
+                                class="w-5 h-5 text-[#333333] mt-1 flex-shrink-0 select-none" alt="">
+                            <span class="text-gray-700 text-lg">Check-in:1 PM Check-out:11 AM</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <img src="/images/Home/star.png"
+                                class="w-5 h-5 text-[#333333] mt-1 flex-shrink-0 select-none" alt="">
+                            <span class="text-gray-700 text-lg">Unmarried couples are not allowed</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <img src="/images/Home/star.png"
+                                class="w-5 h-5 text-[#333333] mt-1 flex-shrink-0 select-none" alt="">
+                            <span class="text-gray-700 text-lg">Guests below 18 years of age are not allowed at the
+                                property.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <img src="/images/Home/star.png"
+                                class="w-5 h-5 text-[#333333] mt-1 flex-shrink-0 select-none" alt="">
+                            <span class="text-gray-700 text-lg">Passport, Aadhar, Driving License and Govt. ID are
+                                accepted as ID proof(s)</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <img src="/images/Home/star.png"
+                                class="w-5 h-5 text-[#333333] mt-1 flex-shrink-0 select-none" alt="">
+                            <span class="text-gray-700 text-lg">Pets are not allowed.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <img src="/images/Home/star.png"
+                                class="w-5 h-5 text-[#333333] mt-1 flex-shrink-0 select-none" alt="">
+                            <span class="text-gray-700 text-lg">Smoking within the premises is not allowed</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="w-full lg:w-1/2 lg:absolute lg:right-0">
+                    <div class="flex flex-row items-center justify-between gap-4">
+                        <div class="w-2/5">
+                            <div class="w-full h-[250px] lg:h-[450px]">
+                                <img src="/images/Room/room-5.jpeg" alt="Professional staff member"
+                                    class="rounded-lg w-full h-[250px] lg:h-[450px] object-cover">
+                            </div>
+                        </div>
+                        <div class="w-3/5">
+                            <div class="w-full h-[250px] lg:h-[450px]">
+                                <img src="/images/Room/room-6.jpeg" alt="Professional staff member"
+                                    class="rounded-lg w-full h-[250px] lg:h-[450px] object-cover">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="absolute hidden lg:block lg:-top-[10%] xl:-top-[15%] top-0 lg:left-0 w-[25%] lg:w-[10%]">
+            <img src="/images/Room/room-bg-deco.png" class="w-full h-full object-cover bg-cover "
+                alt="Decorative Flower">
+        </div>
+        <div class="absolute -top-[3%] md:-top-[5%] right-0 block lg:hidden  w-[25%]">
+            <img src="/images/Room/room-bg-deco-2.png" class="w-full h-full object-cover bg-cover "
+                alt="Decorative Flower">
+        </div>
+    </section>
+
+    <section class="px-4 py-12 md:py-24">
+        <div class="mx-auto container">
+            <div class="flex flex-col lg:flex-row items-center gap-4 lg:gap-8">
+                <!-- Title Section -->
+                <div class="w-full lg:w-1/5">
+                    <div class="p-8">
+                        <h2 class="font-playfair text-3xl text-[#1A4741] md:text-3xl relative inline-block ">
+                            One Bed Room<br>Apartment
+                        </h2>
+                        <div class="arrow-right-part hidden lg:block"></div>
+                    </div>
+
+                </div>
+
+                <!-- Images Section -->
+                <div class="w-full lg:w-2/5">
+                    <div class="flex lg:flex-col gap-2 lg:gap-0">
+                        <div class="w-4/5 lg:w-full">
+                            <div class="h-[300px] overflow-hidden lg:h-[600px]">
+                                <img src="/images/Room/apartment-1.jpeg"
+                                    alt="Studio workspace with window and decorative elements"
+                                    class="h-full w-full object-cover transition-transform duration-300 hover:scale-105">
+                            </div>
+                        </div>
+                        <div class="w-1/5 lg:hidden">
+                            <div class="arrow-right-parts block lg:hidden"></div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="w-full lg:w-2/5">
+                    <div class="flex lg:flex-col gap-2 lg:gap-0">
+                        <div class="w-4/5 lg:w-full order-2 lg:order-none">
+                            <div class="h-[300px] overflow-hidden lg:h-[600px]">
+                                <img src="/images/Room/apartment-2.jpeg"
+                                    alt="Sunroom with string lights and comfortable seating"
+                                    class="h-full w-full object-cover transition-transform duration-300 hover:scale-105">
+                            </div>
+                        </div>
+                        <div class="w-1/5 lg:w-full order-1 lg:order-none mt-auto">
+                            <div class="border-b-2 inline-block border-[#14413E] pb-0.5 mt-5">
+                                <button
+                                    class="bg-transparent hover:bg-[#14413E] text-[#14413E] hover:text-[#FFF9F0] font-semibold text-[10px] md:text-[16px] py-1 px-2 md:py-2 md:px-6 border border-[#14413E] hover:border-transparent rounded">
+                                    See Room
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- footer section -->
+    <footer
+        class="text-gray-700 py-8 bg-[url('/images/Home/header-bg.jpeg')] relative about-banner z-10  bg-cover object-cover">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row justify-between pb-10">
+                <!-- Logo and Navigation -->
+                <div class="mb-8 lg:mb-0">
+                    <img src="/images/Home/logo.png" alt="Bougainvilla Apartment" class="h-16 w-auto mb-6">
+                </div>
+                <div class="mb-8 lg:mb-0">
+                    <nav class="space-y-2">
+                        <a href="/index.html" class="block text-[#5F4C3B] sarabun hover:text-[#14413E]">Home</a>
+                        <a href="studio.html" class="block text-[#5F4C3B] sarabun hover:text-[#14413E]">Types
+                            Of Apartments</a>
+                        <a href="about.html" class="block text-[#5F4C3B] sarabun hover:text-[#14413E]">About Us</a>
+                        <a href="contact.html" class="block text-[#5F4C3B] sarabun hover:text-[#14413E]">Contact Us</a>
+                    </nav>
+                </div>
+
+                <!-- Contact Information -->
+                <div class="mb-8 lg:mb-0">
+                    <h3 class="font-semibold text-lg mb-4 text-[#5F4C3B] sarabun hover:text-[#14413E]">About
+                        Bougainvilla apartment</h3>
+                    <address class="not-italic mb-2 text-[#5F4C3B] sarabun hover:text-[#14413E]">
+                        6,Rajawadi society, Nr.Ratandeep Hospital,<br>
+                        New city light road,Surat,Gujarat -395007
+                    </address>
+                    <a href="tel:+917801903348" class="block text-[#5F4C3B] sarabun hover:text-[#14413E]">+91
+                        7801903348</a>
+                    <a href="mailto:bougainvillasurat@gmail.com"
+                        class="block text-[#5F4C3B] sarabun hover:text-[#14413E]">bougainvillasurat@gmail.com</a>
+                </div>
+
+                <!-- Map -->
+                <div class="w-full lg:w-1/3 h-64 lg:h-auto">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3719.8876!2d72.8776!3d21.1766!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjHCsDEwJzM1LjgiTiA3MsKwNTInMzkuNCJF!5e0!3m2!1sen!2sin!4v1635167286693!5m2!1sen!2sin"
+                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade" class="rounded-lg"></iframe>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="mt-8 pt-4 border-t border-[#CDA274] text-center text-sm text-[#5F4C3B] sarabun">
+                © 2020 BOUGAINVILLA APARTMENT.COM ALL RIGHTS RESERVED. SITE
+            </div>
+        </div>
+        <div class="absolute hidden lg:block lg:bottom-0 lg:left-0 lg:w-[15%]">
+            <img src="/images/Home/footer-image.png" class="w-full h-full object-cover bg-cover" alt="Decorative Flower">
+        </div>
+    </footer>
+
+</body>
+<script src="../css/style.js"></script>
+
+</html>
